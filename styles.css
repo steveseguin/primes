@@ -361,11 +361,28 @@ button:focus-visible {
 }
 
 .astra-note strong {
+    display: block;
+    margin-bottom: 0.25rem;
     color: var(--ink);
-    white-space: nowrap;
 }
 
-.astra-note span {
+.corrected-result {
+    margin: 0 0 0.5rem;
+}
+
+.original-claim > summary {
+    width: fit-content;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    color: var(--ink-soft);
+    font: 500 0.875rem/1.5 var(--sans);
+}
+
+.original-claim > summary:hover {
+    color: var(--accent);
+}
+
+.original-claim > summary span {
     display: inline-block;
     margin: 0 0.3rem;
     padding: 0.1rem 0.4rem;
@@ -374,12 +391,12 @@ button:focus-visible {
     letter-spacing: 0.035em;
 }
 
-.astra-note .verdict-false {
+.original-claim .verdict-false {
     background: var(--warning-bg);
     color: var(--warning-ink);
 }
 
-.astra-note .verdict-partially {
+.original-claim .verdict-partially {
     background: var(--discovery-bg);
     color: #794b07;
 }

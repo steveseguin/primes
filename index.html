@@ -82,7 +82,7 @@
             <p>This is a collection of observations about prime numbers. Some are well-known results restated for clarity. Some are genuine patterns we found interesting. Some are probably wrong, or at least not as novel as we initially thought.</p>
             <p>None of this is rigorous mathematical research. We used AI models to explore, which means the ideas came fast and the proofs came... loosely. No cryptographic systems were harmed. If something here looks like a real insight, it might be &mdash; or it might just be a pattern that breaks at <em>n</em> = 10<sup>12</sup>. That's the honest version.</p>
             <p>For a more detailed accounting of what held up and what didn't, see the <a href="honest_assessment.html">honest assessment</a>.</p>
-            <p><strong>Astra notes</strong> give a second AI review of each main claim. <strong>TRUE</strong> means it holds as written. <strong>FALSE</strong> marks a contradiction or counterexample. <strong>PARTIALLY</strong> means a specific part holds, but the full claim fails or remains unproved.</p>
+            <p>Each entry starts with a corrected statement or a worked example. Open <strong>Original claim and notes</strong> for the earlier version and both reviews. Astra's AI verdict rates the original claim. <strong>FALSE</strong> means a counterexample or contradiction rules it out. <strong>PARTIALLY</strong> means some part holds but the full claim fails or remains unproved.</p>
         </section>
 
         <section id="known-patterns">
@@ -142,8 +142,15 @@
 
         <section id="novel-discovery">
             <h2>Discovery #1: The Prime Gap Power Series</h2>
+            <div class="insight-box corrected-result">
+                <h3>A polynomial that counts every gap in a sample</h3>
+                <p>Start at 2 and stop at a chosen prime. For each gap g between consecutive primes, add the term xᵍ. Through 17, the gaps are 1, 2, 2, 4, 2 and 4. Their polynomial is \(G(x)=x+3x^2+2x^4\).</p>
+                <p>The coefficient of x² counts three twin pairs. The value G(1) counts all six gaps, and the derivative G′(1) gives their total length, 15. This works for every finite list because the gaps add up to the last prime minus the first.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The <a href="https://arxiv.org/abs/1311.4600">bounded gaps theorem</a> gives infinitely many consecutive prime gaps of at most 600. For any fixed 0 &lt; x &lt; 1, those terms are at least x<sup>600</sup>. The terms cannot tend to zero, so the series diverges even at the proposed musical value.
             </p>
             <p><a href="discovery-1-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -199,12 +206,20 @@
                     <li>Creates unexpected connections to other fields (music, physics)</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-2">
             <h2>Discovery #2: The Prime Connectivity Matrix</h2>
+            <div class="insight-box corrected-result">
+                <h3>The matrix sees parity and the primes on its diagonal</h3>
+                <p>Multiply \(\gcd(p+q,\lvert p-q\rvert)\) by the number of distinct prime factors of pq. For distinct primes p and q, a common divisor of their sum and difference divides both 2p and 2q. It can only be 1 or 2. The number of distinct prime factors of pq is 2, so the entry is 4 for two odd primes and 2 when one is even.</p>
+                <p>On the diagonal, gcd(2p, 0) = 2p and p² has one distinct prime factor. The trace is therefore twice the sum of the primes. The matrix for 2, 3 and 5 has trace 20.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For any finite matrix, the trace of its kth power is the sum of its eigenvalues raised to k. Summing over k gives a finite sum of geometric series. The result is rational, so it has only finitely many possible poles. The claimed circular natural boundary is impossible.
             </p>
             
@@ -248,12 +263,20 @@
                     <li>Connects prime number theory to random matrix theory in a novel way</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-3">
             <h2>Discovery #3: The Prime Spiral Coordinates</h2>
+            <div class="insight-box corrected-result">
+                <h3>Close primes line up on the spiral</h3>
+                <p>Give p radius √p and angle √p turns. Whole turns do not change its position. The forward rotation from p to p + h, before reducing modulo one turn, is \(\sqrt{p+h}-\sqrt p\) turns. This equals \(\frac{h}{\sqrt{p+h}+\sqrt p}\).</p>
+                <p>For a gap of two, the rotation falls from about 0.50 turns for 3 and 5 to about 0.10 for 101 and 103. A fixed gap subtends a smaller angle farther out.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For twins, the angular difference modulo a full turn is 4π / (√(p + 2) + √p). It shrinks toward zero as p grows. The proposed limit of π/6 is impossible.
             </p>
             
@@ -307,12 +330,20 @@
                     <li>Connects prime theory to complex analysis in an unexpected way</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-4">
             <h2>Discovery #4: The Prime Difference Matrix Determinant</h2>
+            <div class="insight-box corrected-result">
+                <h3>The matrix has a predictable trace</h3>
+                <p>Number the primes starting at 1. For row i and column j take the greatest common divisor of the two numbers \(\lvert p_i-p_j\rvert\) and i + j. The diagonal entries are 2, 4, …, 2n. Their sum is n(n + 1), independent of the gaps.</p>
+                <p>The determinant still depends on the off-diagonal entries. For the first three primes those entries are all 1. Expanding along the first row gives 2 × 23 − 5 − 3 = 38. This separates a fixed feature of the matrix from a feature that depends on the sample.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For n = 2 the rows are (2, 1) and (1, 4). The determinant is 2 × 4 − 1 × 1 = 7. The claimed zero already fails at the first prime.
             </p>
             
@@ -366,12 +397,20 @@
                     <li>May lead to new bounds on prime-related arithmetic functions</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-5">
             <h2>Discovery #5: The Prime Hyperbolic Tessellation</h2>
+            <div class="insight-box corrected-result">
+                <h3>Logarithmic distances in the disk</h3>
+                <p>Choose any angles and set the radius to \(r_p=\tanh(\log(p)/2)\). In the <a href="https://www.ms.uky.edu/~droyster/courses/spring08/math6118/classnotes/chapter09.pdf#page=5">Poincaré disk</a>, distance from the center is twice the inverse hyperbolic tangent of the radius. The point for p is exactly log p units out.</p>
+                <p>For q &gt; p the distance between the two points is at least log(q/p), by the triangle inequality. Equality holds on a common ray. Changing the angles can lengthen this path.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Take the triangle for 2 + 3 = 5. In the <a href="https://www.ms.uky.edu/~droyster/courses/spring08/math6118/classnotes/chapter09.pdf#page=5">Poincaré disk</a> the distances from the center are log 2, log 3 and log 5. Going from the first point to the last and back takes at least 2 log(5/2), already more than the claimed log 5.
             </p>
             
@@ -417,12 +456,20 @@
                     <li>May lead to hyperbolic analogues of the Riemann Hypothesis</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-6">
             <h2>Discovery #6: Prime Cellular Automaton Invariant</h2>
+            <div class="insight-box corrected-result">
+                <h3>A cellular rule with a speed limit</h3>
+                <p>Start with 1s at the prime positions and 0s elsewhere, including the left boundary. A cell lights when the sum of its two neighbors is coprime to the prime assigned to that cell. At every cell with an odd prime modulus the rule is simply OR. Of the possible neighbor sums 0, 1 and 2, only 0 shares a divisor greater than 1 with that modulus.</p>
+                <p>In t steps a signal moves at most t cells. Among the first N cells, at most (2t + 1)π(N + t) can be lit. For any fixed t the proportion tends to zero as N grows, since primes have density zero.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Two zero neighbors always produce zero. After four steps, every 1 is within four cells of an original prime. That set still has density zero on the infinite line, contradicting the claimed 1/log(4).
             </p>
             
@@ -471,12 +518,20 @@
                     <li>Connects prime theory to emergent complexity</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-7">
             <h2>Discovery #7: The Prime Lattice Projection Phenomenon</h2>
+            <div class="insight-box corrected-result">
+                <h3>Two clusters appear in a coordinate projection</h3>
+                <p>Record each prime by its remainders modulo 2, 3, 5 and so on. Project this vector onto its first two coordinates, modulo 2 and modulo 3. Every prime above 3 lands at (1, 1) or (1, 2). The primes 7 and 5 show that both points occur.</p>
+                <p>The two clusters represent the classes 1 and 5 modulo 6. Their separation belongs to this projection. For instance, doubling the second coordinate doubles their distance.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 A projection from n dimensions onto a plane has rank at most two. For n &gt; 2 the determinant on the left is zero, while every factor on the right is positive.
             </p>
             
@@ -521,12 +576,20 @@
                     <li>May lead to improved sieving algorithms</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-8">
             <h2>Discovery #8: Prime Dynamical System Attractors</h2>
+            <div class="insight-box corrected-result">
+                <h3>Fixed points form a grid inside each interval</h3>
+                <p>On each interval [n, n + 1) with n ≥ 1, add a sine wave to x to get \(T(x)=x+\frac{\sin(2\pi p_n x)}{p_{n+1}-p_n}\). Here pₙ is the nth prime. The added term vanishes precisely when \(x=n+k/(2p_n)\) for integers k from 0 to 2pₙ − 1.</p>
+                <p>There are exactly 2pₙ fixed points in this interval. The first interval has four, at 1, 1.25, 1.5 and 1.75. Being fixed only means that a point stays put. Nearby points can still move away.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The proposed exponents sum to log(p<sub>N+1</sub>/2) through term N because adjacent ratios cancel. This grows without bound, and each term is positive even away from twin primes.
             </p>
             
@@ -580,12 +643,20 @@
                     <li>May provide new visualization tools for prime patterns</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-9">
             <h2>Discovery #9: Prime Knot Invariants</h2>
+            <div class="insight-box corrected-result">
+                <h3>Two families of torus knots</h3>
+                <p>For p &gt; 3, the residue of p modulo 6 is 1 or 5. Choosing the second winding number as one plus that residue gives T(p, 2) or T(p, 6). In each case the winding numbers are coprime, so the curve has <a href="https://mathworld.wolfram.com/TorusKnot.html">one component</a>.</p>
+                <p>The examples T(7, 2) and T(5, 6) wind very differently. Both are knots. To ask about a linking number, one would also have to specify how two such curves sit together.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For p = 2 the construction gives the trefoil T(2, 3). In one standard convention its <a href="https://mathworld.wolfram.com/JonesPolynomial.html">Jones polynomial</a> is t + t³ − t⁴. At t = 1 that gives 1, while the proposed rule predicts 2.
             </p>
             
@@ -643,12 +714,20 @@
                     <li>May lead to topological primality tests</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-10">
             <h2>Discovery #10: Prime Quantum State Collapse</h2>
+            <div class="insight-box corrected-result">
+                <h3>Quadratic phases with equal probabilities</h3>
+                <p>Give each of the p − 1 basis states numbered 1 through p − 1 the amplitude \(e^{2\pi i k^2/p}/\sqrt{p-1}\). Squaring the magnitudes gives probability 1/(p − 1) for every outcome. These probabilities sum to 1.</p>
+                <p>For p = 5, the squares of 1 and 4 agree modulo 5, as do the squares of 2 and 3. Their phases come in pairs even though a measurement in this basis gives four equally likely results.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 There are p − 1 terms, each with squared amplitude 1/p. The total probability is (p − 1)/p. Also, a phase changes no magnitude, so the formula gives nonzero weight even to nonresidues.
             </p>
             
@@ -704,12 +783,20 @@
                     <li>Connects quadratic reciprocity to quantum information theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-11">
             <h2>Discovery #11: The Prime Fractal Measure</h2>
+            <div class="insight-box corrected-result">
+                <h3>What survives the first two rounds of cuts</h3>
+                <p>Remove the open intervals of radius 1/p² centered at k/p for k = 1 through p. At p = 2 the survivors in the unit interval are [0, 1/4] and the single point 3/4. Open cuts leave their endpoints in place.</p>
+                <p>At p = 3 the first cut starts at 2/9 and the second contains 3/4. The set surviving both rounds is exactly [0, 2/9]. Zero survives every round since 1/p exceeds 1/p². These finite cuts alone do not determine the limiting dimension.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Just the terms for 2 and 3 give 1 − 2(1/4 + 1/9) = 5/18. Each further term lowers the result. The displayed formula cannot give the stated dimension of 0.548.
             </p>
             
@@ -764,12 +851,20 @@
                     <li>May lead to new approaches to prime gap problems</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-12">
             <h2>Discovery #12: Prime Harmonic Resonance Function</h2>
+            <div class="insight-box corrected-result">
+                <h3>Each prime splits into two frequencies</h3>
+                <p>For a finite set of primes, sum the terms sin(px) cos(x/p) divided by p. The product-to-sum identity splits each term into two sine waves of amplitude 1/(2p), at frequencies p − 1/p and p + 1/p.</p>
+                <p>For 2 and 3 the four frequencies are 3/2, 5/2, 8/3 and 10/3. They all complete a whole number of cycles in 12π units of x. That gives the combined signal an exact period.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The product of the sine and cosine gives frequencies p + 1/p and p − 1/p. For p = 2 these are 5/2 and 3/2. Neither can be a difference of two primes, which is always an integer.
             </p>
             
@@ -828,12 +923,20 @@
                     <li>May lead to improved bounds on π(x) - li(x)</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-13">
             <h2>Discovery #13: Prime Graph Chromatic Polynomial</h2>
+            <div class="insight-box corrected-result">
+                <h3>A prime-distance graph needs a third color at five</h3>
+                <p>Join two integers from 1 through n when their distance is prime. At n = 4 the graph is the path 3, 1, 4, 2. Its coloring polynomial is \(k(k-1)^3\), since each new vertex must avoid only the previous color.</p>
+                <p>At n = 5 the graph becomes the five-cycle 1, 3, 5, 2, 4, 1. Alternating two colors around it fails at the last edge. A third color on the last vertex completes the coloring.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For n = 2 the two vertices have no edge because their difference is 1. Each vertex can take either color, giving four colorings. The rule predicts two because 3 is prime.
             </p>
             
@@ -883,12 +986,20 @@
                     <li>May lead to graph-theoretic primality tests</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-14">
             <h2>Discovery #14: Prime Modular Form Connection</h2>
+            <div class="insight-box corrected-result">
+                <h3>A theta series with one set of squares removed</h3>
+                <p>Write \(\theta(q)=1+2\sum_{n\ge1}q^{n^2}\) for the <a href="https://dlmf.nist.gov/20.2">theta series</a> with 0 &lt; q &lt; 1. The terms with n divisible by p form a scaled copy of the same series. The sum over positive n coprime to p equals \((\theta(q)-\theta(q^{p^2}))/2\).</p>
+                <p>For p = 3 the exponents begin 1, 4, 16 and 25. The square 9 drops out because its root is a multiple of 3. The subtraction works because p is prime and the filter asks for coprimality.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Try the composite modulus 4. At the specified imaginary input, every term is nonnegative and the term for n = 1 is strictly positive. The sum cannot vanish, so it fails the proposed test.
             </p>
             
@@ -932,12 +1043,20 @@
                     <li>May lead to new L-functions associated with primes</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-15">
             <h2>Discovery #15: The Prime Partition Identity</h2>
+            <div class="insight-box corrected-result">
+                <h3>The logarithm counts prime divisors with weights</h3>
+                <p>Use a product with one factor 1/(1 − xᵖ) for every prime p. Expanding each as a geometric series chooses how many copies of that prime to use. For example, the coefficient of x⁷ is three, from 7, 5 + 2 and 3 + 2 + 2.</p>
+                <p>In the logarithm, each prime contributes \(x^p+x^{2p}/2+x^{3p}/3+\cdots\). The coefficient at k is the sum of the distinct primes dividing k, divided by k. At k = 6 it is 1/3 + 1/2 = 5/6.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The product correctly counts partitions into primes. There is one partition of 2, so the coefficient of x² is 1. The proposed exponential gives π(2)/2 = 1/2 instead.
             </p>
             
@@ -978,12 +1097,20 @@
                     <li>May lead to new approaches to prime counting</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-16">
             <h2>Discovery #16: Prime Zeta Function Zeros Pattern</h2>
+            <div class="insight-box corrected-result">
+                <h3>Two residue filters give exact Euler products</h3>
+                <p>For p = 2 or 3, the residues ±1 cover every nonzero class. In the sum of μ(n)/nˢ, retaining just the terms with n congruent to ±1 therefore removes exactly the multiples of p. For real s &gt; 1 the result is \(1/((1-p^{-s})\zeta(s))\).</p>
+                <p>The <a href="https://dlmf.nist.gov/27.4">Euler product</a> for the reciprocal zeta function has a factor \(1-p^{-s}\). Omitting that factor gives the stated identity. For p = 5 the filter also drops residues 2 and 3, so the same argument stops working.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For p = 2 and 3, the filter just excludes multiples of p. The <a href="https://dlmf.nist.gov/27.4">Euler product</a> gives 1/((1 − p<sup>−s</sup>)ζ(s)) in both cases. The factors 1 − p<sup>−s</sup> never vanish on the line in question, so both functions have the same zeros there. The claimed rates differ.
             </p>
             
@@ -1018,12 +1145,20 @@
                     <li>May provide new approach to GRH</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-17">
             <h2>Discovery #17: The Prime Iteration Matrix</h2>
+            <div class="insight-box corrected-result">
+                <h3>The third power counts triangles</h3>
+                <p>Use a matrix with a 1 wherever two vertices differ by a prime and a 0 elsewhere, as in <a href="#discovery-13">#13</a>. In a matrix product the sum over intermediate vertices counts walks. The diagonal of the third power counts walks of length three that return to their starting point.</p>
+                <p>On vertices 1 through 6 there are two triangles, {1, 3, 6} and {1, 4, 6}. Each offers three starting points and two directions. The trace of the cube is therefore 12.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The determinant of M + λI always starts with λ<sup>n</sup>, from taking λ in every diagonal position. At n = 3 its degree is 3, while π(3) is only 2.
             </p>
             
@@ -1068,12 +1203,20 @@
                     <li>May lead to new bounds on consecutive primes</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-18">
             <h2>Discovery #18: Prime Fibonacci Interaction</h2>
+            <div class="insight-box corrected-result">
+                <h3>Fibonacci pairs repeat with a fixed modulus</h3>
+                <p>Hold the prime p fixed. Track consecutive Fibonacci residues as a pair. The update (a, b) ↦ (b, a + b) modulo p is reversible, since subtracting the first output from the second recovers a.</p>
+                <p>Only p² pairs are possible, so the initial pair must return. Modulo 3 the residues repeat 0, 1, 1, 2, 0, 2, 2, 1. This <a href="https://mathworld.wolfram.com/PisanoPeriod.html">period of eight</a> belongs to the fixed modulus. Changing p at every step changes the rule.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 At n = 2 the Fibonacci number is 1 and the second prime is 3. The remainder is 1 even though 2 is one less than a prime. The zero rule fails.
             </p>
             
@@ -1116,12 +1259,20 @@
                     <li>Distribution connects to random matrix theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-19">
             <h2>Discovery #19: The Prime Convolution Kernel</h2>
+            <div class="insight-box corrected-result">
+                <h3>A finite kernel measures several length scales</h3>
+                <p>Sum \(\frac{1}{p}e^{-\lvert x-y\rvert/p}\) over the first N primes. Integrate over y from 0 to t at x = t, for t ≥ 0. Each prime contributes exactly \(1-e^{-t/p}\) by direct integration.</p>
+                <p>At t = p its own contribution is about 0.632. Larger primes take longer to approach 1. With N fixed, the integral tends to N as t increases.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For any fixed x and y the exponential tends to 1 as p grows. The tail is therefore at least half the <a href="https://mathworld.wolfram.com/HarmonicSeriesofPrimes.html">divergent sum of prime reciprocals</a>. The kernel is infinite at every pair of inputs.
             </p>
             
@@ -1164,12 +1315,20 @@
                     <li>May lead to new estimates via operator theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-20">
             <h2>Discovery #20: The Prime Homology Sequence</h2>
+            <div class="insight-box corrected-result">
+                <h3>One vertex fills every hole</h3>
+                <p>Join a set of vertices into a simplex whenever they are pairwise coprime. If 1 is available, it joins every simplex. The whole complex contracts to that vertex, so its Euler characteristic is 1.</p>
+                <p>Now try just {2, 3, 4, 9}. The edges form the square 2, 3, 4, 9, 2 with no diagonals. This leaves one independent loop. Adding 1 fills it with four triangles.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The complex is connected. In fact, adding vertex 1 to any simplex still gives a simplex, so the whole complex is a cone. All higher homology vanishes, including the predicted cycles at primes.
             </p>
             
@@ -1225,12 +1384,20 @@
                     <li>Opens new topological approaches to number theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-21">
             <h2>Discovery #21: Prime Information Entropy</h2>
+            <div class="insight-box corrected-result">
+                <h3>Normalize the weights before measuring entropy</h3>
+                <p>For prime p, <a href="https://mathworld.wolfram.com/FermatsLittleTheorem.html">Fermat's little theorem</a> makes the remainder of \(k^{p-1}\) equal to 1 for k from 1 through p − 1. To turn their weights into probabilities, divide by their total. Each input k then has probability 1/(p − 1).</p>
+                <p>The entropy of that input distribution is log₂(p − 1) bits. At p = 5 the input carries two bits, but the remainder carries zero bits because it is always 1. Entropy depends on which variable you observe.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 By <a href="https://mathworld.wolfram.com/FermatsLittleTheorem.html">Fermat's little theorem</a>, each remainder is 1. The weights sum to (p − 1)/p², and the expression equals 2(p − 1)log₂(p)/p². It tends to zero as p grows.
             </p>
             
@@ -1274,12 +1441,20 @@
                     <li>Connects to algorithmic information theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-22">
             <h2>Discovery #22: Prime Braid Group Action</h2>
+            <div class="insight-box corrected-result">
+                <h3>A braid closure counts cycles of a permutation</h3>
+                <p>On n strands, apply the elementary crossings in order. Repeat crossing i as many times as the remainder of the ith prime modulo (i + 1). Each crossing exchanges two endpoints. An even exponent leaves their order unchanged and an odd exponent exchanges them.</p>
+                <p>With four strands the exponents are 2 mod 2, 3 mod 3 and 5 mod 4, giving 0, 0 and 1. The permutation has cycles (1), (2) and (3 4). Following the strands through the closure gives three link components.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 As p grows, cos(2π/p) approaches 1. The terms of a convergent series must tend to zero, so these partial sums cannot approach 1.8739.
             </p>
             
@@ -1323,12 +1498,20 @@
                     <li>Opens path to topological quantum computation with primes</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-23">
             <h2>Discovery #23: Prime Differential Form</h2>
+            <div class="insight-box corrected-result">
+                <h3>A loop can count primes in the complex plane</h3>
+                <p>Choose a finite list of primes and form the polynomial \(P(z)=\prod_p(z-p)\). Its logarithmic derivative is the sum of the fractions 1/(z − p). Each prime gives one simple pole.</p>
+                <p>By the <a href="https://mathworld.wolfram.com/ArgumentPrinciple.html">argument principle</a>, integrating P′/P around a counterclockwise circle and dividing by 2πi counts the listed primes inside, provided none lie on the circle. For {2, 3, 5, 7} a circle of radius 4 centered at zero counts two.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Every smooth 1-form on an interval is closed because there are no nonzero 2-forms there. Removing primes leaves disjoint intervals, so a loop on this line cannot circle a prime.
             </p>
             
@@ -1373,12 +1556,20 @@
                     <li>Provides new tools for analytic number theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-24">
             <h2>Discovery #24: Prime Category Functor</h2>
+            <div class="insight-box corrected-result">
+                <h3>A functor that allows two inputs to merge</h3>
+                <p>For each prime p take a vector space with one basis vector eₐ for each residue a modulo p. Send a map f of residue sets to the linear map carrying eₐ to the basis vector labeled by f(a).</p>
+                <p>Applying f and then g sends eₐ to the vector labeled by g(f(a)). This proves compatibility with composition. The constant zero map has rank one, while a bijection gives a permutation matrix.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Even for p = 2 the allowed zero map sends both elements to one element. That cannot permute the two roots of unity. The proposed action on morphisms fails.
             </p>
             
@@ -1424,12 +1615,20 @@
                     <li>May lead to "prime topos" theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-25">
             <h2>Discovery #25: Prime Machine Learning Kernel</h2>
+            <div class="insight-box corrected-result">
+                <h3>A kernel for shared residues</h3>
+                <p>Fix a finite list of primes for the whole dataset. For each p, give the input a block of p coordinates. Put 1 at its residue and 0 everywhere else. The dot product of two such vectors counts the moduli on which the inputs agree.</p>
+                <p>Using 2, 3 and 5, the inputs 7 and 13 agree modulo 2 and 3 only. Their kernel value is 2. The construction guarantees a positive semidefinite kernel because every Gram matrix comes from actual vectors.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 On inputs 1 and 2, the formula gives unit diagonal entries and an off-diagonal value of e<sup>−1/2</sup>. This matrix has rank two. The claimed feature dimension up to 2 is just (2 − 1) = 1.
             </p>
             
@@ -1474,12 +1673,20 @@
                     <li>Opens new computational number theory methods</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-26">
             <h2>Discovery #26: Prime Wave Function</h2>
+            <div class="insight-box corrected-result">
+                <h3>Translated wave packets overlap</h3>
+                <p>Center a normalized Gaussian at each prime p, with \(\psi_p(x)=\pi^{-1/4}e^{-(x-p)^2/2}\). Completing the square in the product of two packets gives the overlap \(e^{-(p-q)^2/4}\).</p>
+                <p>The overlap is 1 at the same center and 1/e across a twin gap. It stays positive for every finite separation. The packets form a way to compare distances without requiring orthogonality.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Changing p just translates the same function along the real line. Translation preserves its squared integral whenever that integral exists. The norm cannot distinguish a prime center from a composite one.
             </p>
             
@@ -1523,12 +1730,20 @@
                     <li>May connect to quantum field theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-27">
             <h2>Discovery #27: Prime Tensor Network</h2>
+            <div class="insight-box corrected-result">
+                <h3>Tensor contraction counts compatible paths</h3>
+                <p>Take two indices, both ranging over 1 and 2. Keep a pair if its sum is coprime to its product. This permits (1, 1), (1, 2) and (2, 1), producing the matrix with rows (1, 1) and (1, 0).</p>
+                <p>Contracting two copies over the middle index gives rows (2, 1) and (1, 1). The first entry counts two possible middle labels in a path from 1 back to 1. Repeated contraction counts strings with no adjacent 2s.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Take two indices ranging over 1 and 2. The matrix has rows (1, 1) and (1, 0), so its tensor square has trace 1. Three ordered pairs have prime sum, namely (1, 1), (1, 2) and (2, 1).
             </p>
             <p><a href="discovery-27-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -1575,12 +1790,20 @@
                     <li>Connects to holographic principles</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-28">
             <h2>Discovery #28: Prime Recursion Operator</h2>
+            <div class="insight-box corrected-result">
+                <h3>The recursion turns a constant sequence into a single pulse</h3>
+                <p>Take the term at the nth prime and add the terms at proper divisors d of n, weighted by the Möbius function μ(n/d). On the all-ones sequence the first term supplies 1. That is exactly the missing divisor term d = n, since μ(1) = 1. The result is the complete sum of μ over the divisors of n.</p>
+                <p>At n = 1 the result is 1. At n &gt; 1, expanding one factor (1 − 1) for each distinct prime divisor makes the sum zero. At 6 the four terms are 1, −1, −1 and 1.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The divisor sum uses only d &lt; n. At n = 1 that sum is empty, leaving just the term at index p₁. On the all-ones sequence this gives 1. The proposed prime sequence starts at 2.
             </p>
             
@@ -1588,7 +1811,7 @@
                 <h3>Definition</h3>
                 <p>Define the recursion operator R on sequences:</p>
                 <div class="math-display">
-                    \[R(a_n) = a_{p_n} + \sum_{d|n, d<n} \mu(n/d) a_d\]
+                    \[R(a_n) = a_{p_n} + \sum_{d|n, d&lt;n} \mu(n/d) a_d\]
                 
     <div class="editor-note">
         <strong>⚠️ Editor Note - UNKNOWN:</strong> Requires further mathematical investigation to determine validity.
@@ -1623,12 +1846,20 @@
                     <li>May provide new primality tests</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-29">
             <h2>Discovery #29: Prime Sheaf Cohomology</h2>
+            <div class="insight-box corrected-result">
+                <h3>A sheaf with one independent value per prime</h3>
+                <p>On the integer spectrum, put a copy of the field with p elements at each closed point p. Take their direct sum as skyscraper sheaves. A global section assigns residues at finitely many primes and zero elsewhere.</p>
+                <p>Every section on an open set extends by zero. This makes the sheaf <a href="https://stacks.math.columbia.edu/tag/09SV">flasque</a>, so all positive-degree sheaf cohomology vanishes. The independent prime data live in degree zero.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The direct sum for global sections works. With zero stalk at the generic point, each section vanishes outside finitely many primes and extends by zero. This makes the sheaf <a href="https://stacks.math.columbia.edu/tag/09SV">flasque</a>, so its first cohomology vanishes.
             </p>
             
@@ -1674,12 +1905,20 @@
                     <li>May connect to étale cohomology</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-30">
             <h2>Discovery #30: Prime Neural Architecture</h2>
+            <div class="insight-box corrected-result">
+                <h3>The weight matrix is positive definite</h3>
+                <p>Start with any finite list of distinct primes. The weight gcd(p, q)/(pq) is 1/p on the diagonal and 1/(pq) off it. Set uᵢ = 1/pᵢ. The matrix is the outer product of u with itself plus a diagonal matrix with entries \((p_i-1)/p_i^2\).</p>
+                <p>The outer product contributes a square to the quadratic form. The diagonal part is strictly positive for every nonzero vector. This proves the weights give an invertible initial linear layer, without assuming any particular training outcome.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Even before training, the weight for primes 2 and 3 is 1/6. Its denominator is composite. The proposed invariant already fails at initialization.
             </p>
             
@@ -1724,12 +1963,20 @@
                     <li>May lead to new computational number theory tools</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-31">
             <h2>Discovery #31: Prime Homotopy Groups</h2>
+            <div class="insight-box corrected-result">
+                <h3>The radii affect distances, while the loops count circles</h3>
+                <p>Glue n circles at a single basepoint and give them radii 1/2, 1/3, 1/5 and so on. Rescaling each circle to radius 1 gives a homeomorphism. The <a href="https://pi.math.cornell.edu/~hatcher/AT/ATch1.pdf#page=29">fundamental group</a> is free on n generators, one trip around each circle.</p>
+                <p>For three circles the shortest full trip has length 2π/5. The graph has one vertex and three loop edges, so its Euler characteristic is 1 − 3 = −2. Only the metric calculation uses the prime labels.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Each circle in a finite wedge contributes one independent loop regardless of its radius. Two circles give a free group on two generators, while π(2) = 1.
             </p>
             
@@ -1774,12 +2021,20 @@
                     <li>May connect to stable homotopy theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-32">
             <h2>Discovery #32: Prime Ergodic System</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime multipliers divide the interval into equal pieces</h3>
+                <p>Starting with a uniform point in [0, 1), multiply by 2 and keep the fractional part, then do the same with 3, 5 and so on. Each step preserves uniform measure. The preimage of an interval of length L consists of p intervals of length L/p.</p>
+                <p>The first three steps together are multiplication by 30 modulo 1. Each of the 30 intervals of width 1/30 maps once across the whole unit interval. This describes the changing sequence of maps exactly.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 For a fixed prime, multiplying by p modulo 1 preserves length measure. An interval of length L has p preimage intervals of length L/p. Changing p at every step gives different maps, so the claimed entropy of a single map does not follow.
             </p>
             
@@ -1824,12 +2079,20 @@
                     <li>Connects to metric number theory</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-33">
             <h2>Discovery #33: Prime Galois Representation</h2>
+            <div class="insight-box corrected-result">
+                <h3>Let the Galois group move roots of unity</h3>
+                <p>Label three basis vectors by the three cube roots of unity. A field automorphism permutes those roots and hence the vectors. Composing the automorphisms composes their permutation matrices.</p>
+                <p>Complex conjugation fixes 1 and exchanges the two nonreal roots. Its trace is 1, since a permutation matrix has a diagonal 1 precisely at each fixed label. The identity has trace 3.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Every automorphism in this Galois group fixes the rational integers. It fixes every listed basis index, so the representation is trivial. Its character is constant p and cannot be orthogonal to the constant character q.
             </p>
             
@@ -1872,12 +2135,20 @@
                     <li>May connect to Langlands program</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-34">
             <h2>Discovery #34: Prime Persistence Diagram</h2>
+            <div class="insight-box corrected-result">
+                <h3>Connected components record every neighboring gap</h3>
+                <p>Start with a finite row of primes and join points as the distance threshold reaches their separation. Each gap keeps its two sides disconnected until the threshold reaches that gap. No longer edge can cross it sooner.</p>
+                <p>For 2, 3, 5, 7 and 11 the finite lifetimes in degree zero are 1, 2, 2 and 4. Two bars of length 2 record the two twin pairs. One component survives forever.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 In a finite list of primes, the finite component lifetimes are the gaps between neighbors. For 2, 3 and 5 these are 1 and 2, so the twin pair does appear. Their sum is 3, while the reciprocal sum is 31/30.
             </p>
             
@@ -1917,12 +2188,20 @@
                     <li>Provides new prime gap invariants</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-35">
             <h2>Discovery #35: Prime Quantum Error Correction</h2>
+            <div class="insight-box corrected-result">
+                <h3>The first two stabilizers determine a unique state</h3>
+                <p>On two qubits raise X and Z to consecutive prime exponents and take their tensor product. The first two operators reduce to I ⊗ Z and X ⊗ Z, since the Pauli matrices square to I. A state with eigenvalue +1 for the first operator must have second qubit zero.</p>
+                <p>The second condition then forces the first qubit into the +1 eigenstate of X. The common state is \((\lvert00\rangle+\lvert10\rangle)/\sqrt2\), up to a global phase. Later pairs of odd primes repeat the second condition.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Pauli X and Z square to the identity. On the two qubits shown, the first two stabilizers reduce to I ⊗ Z and X ⊗ Z. Their <a href="https://arxiv.org/pdf/0908.3358#page=5">common +1 space</a> is one-dimensional, too small to store even one logical qubit.
             </p>
             
@@ -1965,12 +2244,20 @@
                     <li>May enable prime-based quantum computing</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-36">
             <h2>Discovery #36: Prime Renormalization Flow</h2>
+            <div class="insight-box corrected-result">
+                <h3>Away from the prime sources the flow is logistic</h3>
+                <p>Consider logistic growth with extra point sources at the primes. At any nonprime position x the sources vanish in a neighborhood. The equation there is \(d\rho/dt=\rho(1-\rho)\). With starting value 1/2 the solution is \(\rho(t)=1/(1+e^{-t})\).</p>
+                <p>Differentiating gives exactly the stated rate. The value rises toward 1. A separate model of what happens at each source would be needed to turn this local calculation into a density for primes.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 At x = 4 all the prime point sources vanish. A stationary value must satisfy ρ(1 − ρ) = 0 there. The proposed 1/log(4) is neither 0 nor 1.
             </p>
             
@@ -2003,12 +2290,20 @@
                     <li>May connect to AdS/CFT correspondence</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-37">
             <h2>Discovery #37: Prime Algebraic K-Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>One integer coordinate for each prime grade</h3>
+                <p>Use finite-dimensional complex vector spaces split into prime-labeled pieces, with maps preserving the labels. Assign each space its list of dimensions. Only finitely many entries can be nonzero, and dimensions add in exact sequences.</p>
+                <p>In the Grothendieck group, classes can be subtracted. A space of dimension two in grade 3 minus a line in grade 5 gives the vector 2e₃ − e₅. Every class is a unique finite integer combination of these graded lines.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 A finite rank must be a nonnegative integer. The proposed expression stays positive while tending to zero. Rounding it down to zero would give 100% relative error, and any positive integer would be even farther off for large n.
             </p>
             
@@ -2033,12 +2328,20 @@
                     <li>rank(K_n(P)) ~ π(n)/n^{n-1}</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-38">
             <h2>Discovery #38: Prime Morse Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime locations as critical points of a smooth function</h3>
+                <p>Put the first three primes into a derivative by choosing \(f'(x)=(x-2)(x-3)(x-5)\). Any antiderivative has exactly three critical points. All are nondegenerate because each root is simple.</p>
+                <p>The sign of the derivative goes from negative to positive at 2 and 5, giving minima. It goes from positive to negative at 3, giving a maximum. The Morse indices are 0, 1 and 0 respectively.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 At every integer, all the sine terms vanish. Away from integers their squared numerators are identical and positive, so the series diverges like the <a href="https://mathworld.wolfram.com/HarmonicSeriesofPrimes.html">sum of prime reciprocals</a>. It cannot be a smooth function with maxima at primes.
             </p>
             
@@ -2063,12 +2366,20 @@
                     <li>Morse index equals number of primes < x</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-39">
             <h2>Discovery #39: Prime Operad Structure</h2>
+            <div class="insight-box corrected-result">
+                <h3>Build operations with a prime number of inputs</h3>
+                <p>Use rooted trees with ordered inputs. Allow every branching vertex to have a prime number of children. Graft a tree onto each input to compose operations. The single wire with no branching is the unary identity.</p>
+                <p>Inserting a three-input vertex at one input of a two-input vertex gives four leaves. The total arity can be composite even though every branching arity is prime. Grafting in stages gives the same final tree.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 No partition of 1 into primes exists, so the proposed space of unary operations is zero. A unital operad needs a unary identity that leaves the nonzero operation for the partition 2 unchanged.
             </p>
             
@@ -2085,12 +2396,20 @@
                 <h3>Composition</h3>
                 <p>Composition ∘: P(n) × P(k₁) × ... × P(k_n) → P(Σk_i) preserves prime decomposition structure.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-40">
             <h2>Discovery #40: Prime Symplectic Form</h2>
+            <div class="insight-box corrected-result">
+                <h3>The weights set the speeds of rotation</h3>
+                <p>On a space with finitely many coordinate pairs, use the form \(\sum_i dx_i\wedge dy_i/p_i\) and choose energy \(H=\sum_i(x_i^2+y_i^2)/2\). With the convention that contracting the form with the velocity gives dH, the ith velocity is (pᵢyᵢ, −pᵢxᵢ).</p>
+                <p>Each coordinate pair traces a circle with angular speed pᵢ. Starting with nonzero radii in the 2 and 3 planes, the two circles complete two and three turns in time 2π. The energy stays constant.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The form is closed and nondegenerate. Rescaling each y coordinate by 1/p removes all the prime weights. The form alone therefore gives no special prime-counting rule for capacities.
             </p>
             
@@ -2114,12 +2433,20 @@
                     <li>Symplectic capacity encodes π(n)</li>
                 </ul>
             </div>
+            </details>
         </section>
 
         <section id="discovery-41">
             <h2>Discovery #41: Prime Intersection Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Intersection numbers from two families of curves</h3>
+                <p>In a product of two projective lines, let Vₚ be the vertical line at p and Hₚ the horizontal line at p. Distinct vertical lines never meet. Each Vₚ meets each \(H_q\) transversely in exactly one point.</p>
+                <p>For the divisor Dₚ = Vₚ + Hₚ and a different prime q, the two cross terms each contribute one. Thus \(D_p\cdot D_q\) = 2 for every such pair. The geometry fixes the count even when the gap changes.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Take p = 3, q = 5 and genus 2. The primes differ by 2 and gcd(2, 4) = 2, so the first two conditions both apply. One assigns the intersection number 1 and the other assigns 0.
             </p>
             
@@ -2142,12 +2469,20 @@
                     \end{cases}\]
                 </div>
             </div>
+            </details>
         </section>
 
         <section id="discovery-42">
             <h2>Discovery #42: Prime Hopf Algebra</h2>
+            <div class="insight-box corrected-result">
+                <h3>A coproduct that stays inside the algebra</h3>
+                <p>Take a complex polynomial algebra with one variable gₚ per prime. Set \(\Delta(g_p)=g_p\otimes1+1\otimes g_p\) and extend by multiplication. Applying the coproduct twice to a generator puts it in each of three slots once, in either order.</p>
+                <p>For g₂g₃ the expansion has four terms, one for each way of placing the two factors on the left or right. The counit sets each generator to zero and the antipode sends each gₚ to −gₚ.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The sum runs over q &lt; p. At p = 3, the term for q = 2 requires g<sub>3−2</sub> = g<sub>1</sub>. Only generators indexed by primes were defined, so the coproduct uses an undefined symbol.
             </p>
             
@@ -2155,7 +2490,7 @@
                 <h3>Definition</h3>
                 <p>Define Hopf algebra H with generators g_p for each prime, coproduct:</p>
                 <div class="math-display">
-                    \[\Delta(g_p) = g_p \otimes 1 + 1 \otimes g_p + \sum_{q<p} g_q \otimes g_{p-q}\]
+                    \[\Delta(g_p) = g_p \otimes 1 + 1 \otimes g_p + \sum_{q&lt;p} g_q \otimes g_{p-q}\]
                 </div>
             
     <div class="editor-note">
@@ -2167,12 +2502,20 @@
                 <h3>Antipode</h3>
                 <p>S(g_p) = -g_p + higher order terms encoding Möbius function.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-43">
             <h2>Discovery #43: Prime Spectral Sequence</h2>
+            <div class="insight-box corrected-result">
+                <h3>A two-stage filtration of a twin-prime graph</h3>
+                <p>First add vertices 3, 5, 7 and 11. Then add the two edges joining twins. In the resulting <a href="https://stacks.math.columbia.edu/tag/012K">spectral sequence</a>, the first differential sends each oriented edge to its endpoint minus its start. The vertex boundary is zero.</p>
+                <p>The two boundaries e₅ − e₃ and e₇ − e₅ are independent formal differences of vertices. They leave two independent component classes, {3, 5, 7} and {11}. With only two filtration levels there is no room for a later differential.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The edges from 3 to 5 and from 5 to 7 really do record twin primes. Treating adjacency as the differential would send 3 to 7 in two steps, whereas a <a href="https://stacks.math.columbia.edu/tag/012K">spectral sequence</a> differential must square to zero. The graph alone supplies no such differential.
             </p>
             
@@ -2194,12 +2537,20 @@
                 <h3>Convergence</h3>
                 <p>E_∞^{p,q} ⇒ H^{p+q}(prime spectrum)</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-44">
             <h2>Discovery #44: Prime Conformal Field Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime labels as scaling weights</h3>
+                <p>Choose the weights \(h_p=(p-1)/24\). A two-point term for two identical chiral fields must scale with weight 2hₚ. For positive real separation a power with exactly that scaling is \((z-w)^{-2h_p}\).</p>
+                <p>At p = 13 the weight is 1/2. Doubling the separation halves this term. This is a test of scale covariance. It leaves the existence of a full field theory with these fields open.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The exponent has the correct scaling for a term proportional to the identity. The dimensions alone give no values for the coefficients C<sub>pq</sub>, so they establish no correlation between primes.
             </p>
             
@@ -2219,12 +2570,20 @@
                 </div>
                 <p>where C_{pq} encodes prime relationships.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-45">
             <h2>Discovery #45: Prime Derived Category</h2>
+            <div class="insight-box corrected-result">
+                <h3>An exceptional collection of graded lines</h3>
+                <p>Use the bounded derived category of finite-dimensional complex vector spaces graded by a fixed finite list of primes. Let Eₚ be a line in grade p concentrated in degree zero. Maps preserve grades, so two different lines have no nonzero maps between them.</p>
+                <p>Every short exact sequence splits grade by grade. Thus higher extensions vanish. Each line has only scalar endomorphisms in degree zero. Up to isomorphism in the derived category, sums and shifts of these lines generate every bounded complex.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For distinct primes p and q, the valuation of q − p at p is zero. Swapping p and q gives zero again. The rule gives nonzero maps in both directions, violating the required vanishing in one direction for an exceptional collection.
             </p>
             
@@ -2247,12 +2606,20 @@
                     \end{cases}\]
                 </div>
             </div>
+            </details>
         </section>
 
         <section id="discovery-46">
             <h2>Discovery #46: Prime Galois Representation</h2>
+            <div class="insight-box corrected-result">
+                <h3>A Frobenius sign that depends on the residue modulo four</h3>
+                <p>In the field of Gaussian rationals the two possible images of i are i and −i. Record the choice by a sign. At an odd prime q, <a href="https://math.mit.edu/classes/18.785/2016fa/LectureNotes21.pdf#page=2">arithmetic Frobenius</a> acts on this fourth root of unity by sending i to i raised to q.</p>
+                <p>The sign is +1 for q congruent to 1 modulo 4 and −1 for q congruent to 3. At 5 the characteristic polynomial is t − 1, and at 7 it is t + 1. Both have degree one.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The characteristic polynomial of an n-dimensional representation has fixed degree n. The product shown has degree one at q = 3 and degree two at q = 7, since 6 has prime divisors 2 and 3.
             </p>
             
@@ -2278,12 +2645,20 @@
                 <h3>Significance</h3>
                 <p>Creates arithmetic dynamics where Galois actions reveal hidden prime symmetries through eigenvalue distributions.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-47">
             <h2>Discovery #47: Prime Tropical Geometry</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime pairs determine the bends of a tropical curve</h3>
+                <p>Use the first three pairs (2, 3), (3, 5) and (5, 7) as slopes and intercepts. Along the line y = 1 the tropical polynomial is the maximum of 2x + 3, 3x + 5 and 5x + 7.</p>
+                <p>The line giving the maximum changes at x = −2 and x = −1. Its slope jumps from 2 to 3 to 5. The jumps, 1 and 2, recover the gaps in the slope list.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 At x = y = 1 the entries in the proposed maximum are sums of consecutive primes. They grow without bound, so there is no finite maximum at that point.
             </p>
             
@@ -2312,12 +2687,20 @@
                 <h3>Balancing Condition</h3>
                 <p>Tropical curves through prime points satisfy balancing at vertices encoding prime gap relationships.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-48">
             <h2>Discovery #48: Prime Persistent Homology</h2>
+            <div class="insight-box corrected-result">
+                <h3>Long gaps contribute more area to a persistence landscape</h3>
+                <p>Use the finite bars from <a href="#discovery-34">#34</a> and leave out the component that never dies. Each bar of length g gives a triangular tent with base g and height g/2. Its area is g²/4.</p>
+                <p>The <a href="https://arxiv.org/pdf/1501.00179#page=5">landscape layers</a> sort the tent heights at each point, preserving their sum. For lifetimes 1, 2, 2 and 4, their combined area is (1 + 4 + 4 + 16)/4 = 25/4. The longest gap alone contributes 4.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For 2, 3 and 5 the finite component lifetimes are 1 and 2, giving a sum of squares of 5. Including the surviving component makes the sum infinite. Neither result matches the formula at x = 0, where it gives zero.
             </p>
             <p><a href="discovery-48-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -2344,12 +2727,20 @@
                 <h3>Topological Features</h3>
                 <p>Long-lived homology classes correspond to prime constellations, revealing multi-scale structure.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-49">
             <h2>Discovery #49: Prime Hodge Structure</h2>
+            <div class="insight-box corrected-result">
+                <h3>A Hodge structure that counts a finite sample</h3>
+                <p>Take the zero-dimensional complex variety consisting of the primes through a fixed bound. A degree-zero cohomology class is a function on these points, and the indicator of each point gives a basis vector. All classes have Hodge type (0, 0).</p>
+                <p>Through 11 there are five points, so the single Hodge number h⁰⁰ is 5. Restricting to primes congruent to 1 modulo 3 leaves just 7, and the dimension falls to 1.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The displayed decomposition is the familiar one for a <a href="https://arxiv.org/pdf/1309.5865#page=18">pure Hodge structure</a> of weight n. A mixed structure can have several weights. Counting prime progressions without a range gives no finite dimension formula.
             </p>
             
@@ -2374,12 +2765,20 @@
                 <h3>Period Integrals</h3>
                 <p>Periods ∫_γ ω encode prime distribution through transcendental numbers.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-50">
             <h2>Discovery #50: Prime Quantum Group</h2>
+            <div class="insight-box corrected-result">
+                <h3>Quantum integers at prime-order roots</h3>
+                <p>Let q be a primitive pth root of unity for an odd prime p. The symmetric quantum integer is \([m]_q=(q^m-q^{-m})/(q-q^{-1})\). The denominator is nonzero. The numerator vanishes exactly when q raised to 2m equals 1.</p>
+                <p>Because p is odd, this happens precisely when p divides m. At order 5, for instance, the fifth quantum integer vanishes and the sixth equals the first. This is a periodicity statement about the parameter q.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Setting a parameter to a root of unity of prime order makes sense. The commutator alone specifies neither a tensor product of representations nor a rule for computing the claimed quantum dimensions.
             </p>
             
@@ -2404,12 +2803,20 @@
                 <h3>Quantum Dimension</h3>
                 <p>Representations have quantum dimensions encoding prime factorizations through q-numbers.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-51">
             <h2>Discovery #51: Prime Ergodic System</h2>
+            <div class="insight-box corrected-result">
+                <h3>A rotation that visits every residue pattern</h3>
+                <p>Choose a finite list of primes. Keep one residue modulo each prime and add 1 to every coordinate at each step. No coordinate changes its modulus. The rotation returns to its start when the step count is a multiple of every listed prime.</p>
+                <p>For 2, 3 and 5, the first return is at step 30. There are exactly 30 possible triples, so a single orbit visits them all. The uniform distribution is invariant, and every invariant subset is empty or the whole space.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The shift puts the next prime's coordinate into a different space. For instance, a 3-adic integer need not be a 2-adic integer. Even 1/2 belongs to the former and fails to belong to the latter.
             </p>
             
@@ -2434,12 +2841,20 @@
                 <h3>Mixing Properties</h3>
                 <p>System exhibits weak mixing with rate determined by prime gap distribution.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-52">
             <h2>Discovery #52: Prime Langlands Correspondence</h2>
+            <div class="insight-box corrected-result">
+                <h3>The same signs in a field action and a series</h3>
+                <p>Take the signs from <a href="#discovery-46">#46</a>. Define χ on integers to be zero on even numbers, +1 on numbers congruent to 1 modulo 4 and −1 on those congruent to 3. Multiplying residues shows that χ is completely multiplicative.</p>
+                <p>For real s &gt; 1 the <a href="https://dlmf.nist.gov/25.15">Dirichlet series</a> \(\sum_{n\ge1}\chi(n)n^{-s}\) has one Euler factor \(1/(1-\chi(p)p^{-s})\) at each odd prime. The coefficient χ(p) gives exactly the sign of the action of Frobenius on i. This gives an explicit one-dimensional match.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Matching L-functions is a genuine feature of the Langlands correspondence. A set of primes supplies neither the two representations nor their local coefficients. A shared product written with unspecified coefficients does not establish a match.
             </p>
             <p><a href="discovery-52-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -2465,12 +2880,20 @@
                 <h3>Functoriality</h3>
                 <p>Prime subset inclusions induce functorial transfers between representations.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-53">
             <h2>Discovery #53: Prime Motivic Cohomology</h2>
+            <div class="insight-box corrected-result">
+                <h3>A logarithmic map on units</h3>
+                <p>Allow denominators that are powers of a fixed prime p. In this ring the invertible numbers are exactly ±pᵏ for integer k. Indeed, a numerator with any other prime divisor would force that divisor into the denominator of the inverse.</p>
+                <p>Taking the logarithm of the absolute value sends these units to integer multiples of log p. Products become sums and the two signs have the same image. This is a degree-one example of the logarithm behind regulators.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 A regulator does connect K-theory to cohomology. In the <a href="https://arxiv.org/pdf/1209.6451#page=78">usual grading</a>, degree i and twist j use K<sub>2j−i</sub>. The displayed map swaps i and j, and gives no generators for the proposed prime component.
             </p>
             
@@ -2496,12 +2919,20 @@
                 <h3>Motivic L-Functions</h3>
                 <p>Special values encode deep arithmetic of prime distribution.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-54">
             <h2>Discovery #54: Prime Cluster Algebra</h2>
+            <div class="insight-box corrected-result">
+                <h3>Five steps around a cluster</h3>
+                <p>Start with two variables x and y. Replace the first by (1 + y)/x, then replace the second using the new first, and continue alternating. The first three new values are \((1+y)/x\), \((1+x+y)/(xy)\) and \((1+x)/y\).</p>
+                <p>The next two are x and y. Thus five mutations recover the original unordered pair. With x = 2 and y = 3 the new values are 2, 1, 1, 2, 3. The <a href="https://arxiv.org/pdf/1306.0753#page=11">five-step pattern</a> comes from the exchange rule.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The <a href="https://arxiv.org/abs/math/0104151">Laurent phenomenon</a> holds for cluster algebras. The two products here use only the indices before and after k. Replacing the primes with 1, 2, 3 and so on leaves the exchange rule unchanged.
             </p>
             
@@ -2518,7 +2949,7 @@
                 <h3>Mutation Relations</h3>
                 <p>Mutation at prime p_k:</p>
                 <div class="math-display">
-                    \[x'_{p_k} = \frac{\prod_{i<k} x_{p_i} + \prod_{i>k} x_{p_i}}{x_{p_k}}\]
+                    \[x'_{p_k} = \frac{\prod_{i&lt;k} x_{p_i} + \prod_{i>k} x_{p_i}}{x_{p_k}}\]
                 </div>
             </div>
 
@@ -2526,12 +2957,20 @@
                 <h3>Laurent Phenomenon</h3>
                 <p>All cluster variables are Laurent polynomials encoding prime relationships through positive coefficients.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-55">
             <h2>Discovery #55: Prime Homotopy Type Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Turn twin pairs into reversible paths</h3>
+                <p>Use a point for each prime in a finite list and attach a path for each twin pair. In a type with these paths, one can reverse a path or compose two paths with a shared endpoint.</p>
+                <p>On {3, 5, 7, 11} there is a path from 3 to 7 via 5, and a path back. The endpoint difference is 4, so being joined by a path is a broader relation than being twins. The point 11 is in a different component.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The proposed rule gives a path from 3 to 5 with n = 1. It gives no path back since 5 + 2n cannot equal 3 for a natural number n. Every identity path must have a reverse.
             </p>
             
@@ -2556,12 +2995,20 @@
                 <h3>Univalence</h3>
                 <p>Equivalences between prime structures induce identities, revealing hidden symmetries in prime distribution.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-56">
             <h2>Discovery #56: Prime Modular Forms</h2>
+            <div class="insight-box corrected-result">
+                <h3>Read prime data from a genuine modular form</h3>
+                <p>The <a href="https://mathworld.wolfram.com/Ramanujan-PeterssonConjecture.html">normalized discriminant</a> is the weight-12 form \(\Delta(q)=q\prod_{m\ge1}(1-q^m)^{24}.\) It begins q − 24q² + 252q³. Its coefficient at a prime p is the eigenvalue of the corresponding Hecke operator.</p>
+                <p>For example, the coefficient at 3 is 252. In the product before multiplying by q, choosing two factors of −q gives 276 and choosing one −q² gives −24. Their sum is 252. The prime selects a coefficient of the form.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The coefficient of q in this series is 0. After applying the <a href="https://math.mit.edu/classes/18.783/2015/LectureNotes25.pdf#page=6">Hecke operator</a> T<sub>p</sub>, that coefficient is the original coefficient of q<sup>p</sup>, which is 1. No scalar multiple of the original series can do that.
             </p>
             
@@ -2591,12 +3038,20 @@
                 <h3>Modular Invariance</h3>
                 <p>Transformation properties reveal deep symmetries in prime distribution through SL(2,Z) action.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-57">
             <h2>Discovery #57: Prime Floer Homology</h2>
+            <div class="insight-box corrected-result">
+                <h3>Three transverse intersections in a cotangent plane</h3>
+                <p>Use the function from <a href="#discovery-38">#38</a>. In the plane with coordinates (x, y), draw the zero section y = 0 and the graph \(y=(x-2)(x-3)(x-5)\). Both curves are Lagrangian. The second is the graph of the differential of the function.</p>
+                <p>They meet exactly at 2, 3 and 5 on the horizontal axis. All three crossings are transverse because the derivative has simple zeros. This supplies explicit intersection points of the kind used in Lagrangian Floer theory. A homology calculation would also require a differential.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 A Floer differential does square to zero. To relate it to prime gaps one needs an actual Hamiltonian and the actions of its periodic orbits. Labeling the critical points with primes supplies neither.
             </p>
             
@@ -2622,12 +3077,20 @@
                 <h3>Spectral Invariants</h3>
                 <p>Floer homology HF_*(H_P) encodes prime gap statistics through action spectrum.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-58">
             <h2>Discovery #58: Prime Grothendieck-Teichmüller Group</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime punctures add independent loops</h3>
+                <p>Start with the Riemann sphere punctured at 0, 1 and infinity. Remove n more points, one for each of n distinct primes. In the plane left after removing infinity, there are now n + 2 punctures.</p>
+                <p>Loops around these finite punctures freely generate the <a href="https://pi.math.cornell.edu/~hatcher/AT/ATch1.pdf#page=31">topological fundamental group</a>. For the extra points 2 and 3 there are four generators. A loop around infinity is determined by the others once the base paths and orientations are chosen.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Every rational prime is fixed by every element of the absolute Galois group of the rationals. A Galois action can change paths around these punctures, but it cannot exchange the rational points 2 and 3.
             </p>
             
@@ -2653,12 +3116,20 @@
                 <h3>Galois Action</h3>
                 <p>GT elements permute prime punctures revealing hidden Galois symmetries.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-59">
             <h2>Discovery #59: Prime Mirror Symmetry</h2>
+            <div class="insight-box corrected-result">
+                <h3>A prime-degree cover of a genus-one curve</h3>
+                <p>Let p be prime. In the complex plane take the lattice generated by 1 and i and its sublattice generated by p and i. The identity on the plane induces a map from the torus for the smaller lattice onto the torus for the larger one.</p>
+                <p>Each point has p preimages, distinguished by shifts of 0 through p − 1. Both complex tori have one-dimensional Hodge spaces in bidegrees (0, 0), (1, 0), (0, 1) and (1, 1). They pass the dimension-one mirror symmetry check, which alone cannot establish a mirror correspondence.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Mirror symmetry exchanges Hodge numbers in standard mirror pairs. Here no pair of varieties, curve classes or cycles is specified, so there is no defined prime count to compare with a period.
             </p>
             
@@ -2688,12 +3159,20 @@
                 <h3>Quantum Cohomology</h3>
                 <p>Quantum product encodes prime multiplication through deformed cup product.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-60">
             <h2>Discovery #60: Prime Stack Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A quotient remembers symmetry</h3>
+                <p>Reflect the configuration {3, 5, 7} about 5. The group has two elements. The identity fixes three points and the reflection fixes one. The average fixed-point count is (3 + 1)/2 = 2, equal to the number of orbits.</p>
+                <p>The quotient stack also remembers stabilizers. The central point has stabilizer of order two and an endpoint has stabilizer of order one. Weighting each orbit by the reciprocal of its stabilizer gives 1/2 + 1 = 3/2. These two counts answer different questions.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Let a group of order two exchange the points 3 and 5. This preserves their distance and the quotient is a point, with one degree-zero class. The identity term alone on the proposed right side gives two.
             </p>
             
@@ -2718,12 +3197,20 @@
                 <h3>Orbifold Euler Characteristic</h3>
                 <p>χ([P/G]) encodes prime distribution through weighted fixed point counts.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-61">
             <h2>Discovery #61: Prime Chern-Simons Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A Wilson loop can carry a prime-order phase</h3>
+                <p>On the product of a circle and a sphere take a real Abelian gauge potential \(A=d\theta/p\), where θ is the circle angle and p is prime. Its curvature dA vanishes, so the Abelian Chern-Simons integrand A ∧ dA is zero.</p>
+                <p>A unit-charge Wilson loop around the circle still has phase \(e^{i\int A}=e^{2\pi i/p}\). It takes exactly p turns for that phase to return to 1. A flat connection can retain global information about a loop.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The action is the standard <a href="https://arxiv.org/pdf/hep-th/9403020#page=2">Chern-Simons expression</a>. A prime knot is one that cannot split into a connected sum of two nontrivial knots. That definition supplies no identification of knots with prime numbers.
             </p>
             
@@ -2753,12 +3240,20 @@
                 <h3>Quantum Invariants</h3>
                 <p>Jones polynomials at roots of unity encode prime factorizations.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-62">
             <h2>Discovery #62: Prime Arithmetic Dynamics</h2>
+            <div class="insight-box corrected-result">
+                <h3>The height of a prime under repeated squaring</h3>
+                <p>Choose the map f(x) = x² and start at a positive prime p. After n steps the value is \(p^{2^n}\). Its logarithmic height is \(2^n\log p\). Dividing by the degree growth 2ⁿ gives log p at every step.</p>
+                <p>The starting prime therefore determines the canonical height. Its orbit grows forever. By contrast, a periodic orbit has bounded heights and canonical height zero.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For a periodic point, the orbit repeats and its ordinary heights stay bounded. Dividing by d<sup>n</sup> for d &gt; 1 gives canonical height zero for every such point, regardless of the size of a prime label.
             </p>
             
@@ -2784,12 +3279,20 @@
                 <h3>Equidistribution</h3>
                 <p>Prime periodic points equidistribute with respect to canonical measure.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-63">
             <h2>Discovery #63: Prime Vertex Algebras</h2>
+            <div class="insight-box corrected-result">
+                <h3>A current for each prime label</h3>
+                <p>Take independent copies of a free boson current, one per prime in a finite list. Normalize each current to have a double pole with itself. Currents from different copies have no singular term with one another.</p>
+                <p>For J = J₂ + J₃ the singular part of J(z)J(w) is 2/(z − w)². Only the two diagonal terms contribute. Summing over the primes through n gives coefficient π(n) by construction.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 For p = 2 and q = 3 the exponent is 1/2. Ordinary vertex algebra fields use integer powers. A nonzero coefficient would require a square root here, and a zero coefficient would remove the claimed singularity altogether.
             </p>
             
@@ -2814,12 +3317,20 @@
                 <h3>Conformal Blocks</h3>
                 <p>Correlation functions encode prime correlations through conformal Ward identities.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-64">
             <h2>Discovery #64: Prime Berkovich Spaces</h2>
+            <div class="insight-box corrected-result">
+                <h3>A path through nested p-adic disks</h3>
+                <p>Fix a single prime p with the usual normalization of its absolute value. Around zero take disks of radii 1, 1/p, 1/p² and so on. Each disk gives a point on the <a href="https://arxiv.org/pdf/1809.07156#page=4">Berkovich line</a>.</p>
+                <p>In the logarithmic path metric, the distance along this nested path is the logarithm of the ratio of the larger radius to the smaller. Consecutive disks are log p apart. For p = 3 the distance from radius 1 to radius 1/9 is log 9.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The first adjacent primes are 2 and 3. Their difference is 1, whose absolute value is 1 for every valuation. The rule gives an edge of length log(1) = 0 between distinct vertices.
             </p>
             
@@ -2845,12 +3356,20 @@
                 <h3>Tropical Degeneration</h3>
                 <p>Prime distribution emerges as tropical limit of arithmetic varieties.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-65">
             <h2>Discovery #65: Prime Factorization Categories</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime multisets form a category</h3>
+                <p>Use finite bags of prime labels as objects. Draw a unique arrow from A to B when B contains every label of A with at least the same multiplicity. The arrow records the extra copies. An identity adds nothing, and composing arrows adds their extra copies together.</p>
+                <p>From {2} to {2, 3} to {2, 3, 3} the composite adds two 3s. If bags can also be combined by pooling their contents, allowing formal subtraction turns their nonnegative counts into integer coordinates, one per prime.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Unique prime decomposition does give each integer a vector of exponents. Those vectors describe the objects. The arrows and their composition still need a rule, and no additive relations are given to define the claimed group.
             </p>
             
@@ -2875,12 +3394,20 @@
                 <h3>Grothendieck Construction</h3>
                 <p>K_0(C_P) recovers additive structure of primes through decategorification.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-66">
             <h2>Discovery #66: Prime Arithmetic Schemes</h2>
+            <div class="insight-box corrected-result">
+                <h3>Count the points in a fiber</h3>
+                <p>Take a single projective line over the integers. Its fiber at each prime p is a projective line over the field with p elements. A point can be written [a : 1] for one of the p field elements a, or [1 : 0] for the point at infinity.</p>
+                <p>The dimension stays one while the number of rational points changes with p. The fibers at 2, 3 and 5 have 3, 4 and 6 rational points respectively.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The base inverts every composite, including p² for each prime p. That makes p invertible too, with inverse p/p². The fiber in characteristic p must then be empty, contradicting the proposed projective space.
             </p>
             
@@ -2910,12 +3437,20 @@
                 <h3>Arithmetic Intersection</h3>
                 <p>Heights of rational points encode prime distribution through Arakelov theory.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-67">
             <h2>Discovery #67: Prime Loop Spaces</h2>
+            <div class="insight-box corrected-result">
+                <h3>Based loops form words in prime labels</h3>
+                <p>Return to the bouquet of circles in <a href="#discovery-31">#31</a> and base the loops at their common point. Traversing the p circle gives a letter aₚ, and traversing it backwards gives its inverse. Concatenation joins words and cancels adjacent inverse pairs.</p>
+                <p>The path components of the based loop space correspond to the reduced words. Its degree-zero integral homology has one basis element per word. The product from concatenation is exactly multiplication in the group ring of the free group.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Concatenation takes two based loops and returns one. On homology it gives a product. A coproduct goes in the opposite direction, so the proposed Hopf algebra has the wrong operation.
             </p>
             
@@ -2940,12 +3475,20 @@
                 <h3>String Topology</h3>
                 <p>Loop product encodes prime multiplication through geometric intersection.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-68">
             <h2>Discovery #68: Prime Quantum Cohomology</h2>
+            <div class="insight-box corrected-result">
+                <h3>A prime number of quantum products</h3>
+                <p>In the <a href="https://arxiv.org/pdf/hep-th/9401103#page=2">small quantum cohomology</a> of the complex projective line, the point class h satisfies h ⋆ h = q, with q recording curve degree. The classical relation h² = 0 returns when q is set to zero.</p>
+                <p>Taking p copies of h for an odd prime p leaves one unpaired copy. The product is \(q^{(p-1)/2}h\). At p = 5 it is q²h. This calculation uses only the defining relation and the parity of p.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The left side depends only on α and β. The correction on the right depends on an unspecified third class γ. A three-point count is a number and requires a pairing or dual basis to specify a cohomology class.
             </p>
             
@@ -2970,12 +3513,20 @@
                 <h3>Mirror Map</h3>
                 <p>q-coordinates related to classical by prime zeta values.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-69">
             <h2>Discovery #69: Prime Fukaya Categories</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime slopes give a visible intersection count</h3>
+                <p>On the torus formed by reducing both coordinates modulo 1, draw the closed curves y = px and y = qx for distinct primes p and q. They are Lagrangian in the standard area form. At an intersection, (p − q)x must be an integer.</p>
+                <p>There are exactly as many intersections as the gap between the slopes. The lines of slopes 3 and 5 meet at x = 0 and 1/2. These points supply generators for a Floer complex of the pair.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Fukaya categories do use <a href="https://arxiv.org/pdf/2105.14821#page=24">holomorphic polygons</a> for higher products. For k = 2 one composes a morphism from L₀ to L₁ with one from L₁ to L₂. The formula omits L₂ and the morphism spaces between pairs.
             </p>
             
@@ -3000,12 +3551,20 @@
                 <h3>Homological Mirror</h3>
                 <p>Equivalence with D^b(Coh(Y_P)) reveals prime arithmetic-geometric duality.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-70">
             <h2>Discovery #70: Prime Resurgence Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Build a series with known Borel poles</h3>
+                <p>Choose a finite set S of primes. For each n ≥ 0 take \(a_n=n!\sum_{p\in S}(\log p)^{-n-1}\). Use the Borel transform convention that replaces each term \(a_n/z^{n+1}\) by \(a_n t^n/n!\).</p>
+                <p>The factorials cancel. Summing the resulting geometric series near t = 0 gives \(\sum_{p\in S}1/(\log p-t)\). This has simple poles at the chosen logarithms. Their locations were deliberately built into the coefficients.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 A term with a nonzero residue in the proposed sum gives a pole at log p if the rest is regular there. The coefficients a<sub>n</sub> are left unspecified, so there is no derivation of those poles from a series counting primes.
             </p>
             <p><a href="discovery-70-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -3035,12 +3594,20 @@
                 <h3>Stokes Phenomenon</h3>
                 <p>Crossing Stokes lines permutes prime contributions revealing hidden symmetries.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-71">
             <h2>Discovery #71: Prime Quantum Field Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Couplings create correlations</h3>
+                <p>Use two real Gaussian variables labeled 2 and 3 as a finite model of two coupled fields. Let X₂ = U and X₃ = cU + V, where U and V are independent standard normal variables. Their density is proportional to \(\exp(-(x_2^2+(x_3-cx_2)^2)/2)\).</p>
+                <p>The mean of X₂X₃ is c, since the mean of U² is 1 and the mean of UV is zero. This gives a covariance controlled by a coupling. The same calculation works under any relabeling.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 For finitely many fields this is a quadratic action. The couplings determine how different fields interact. Setting all cross-couplings to zero leaves independent fields, so prime labels alone cannot force the claimed correlations.
             </p>
             
@@ -3068,12 +3635,20 @@
                 <h3>Renormalization Group</h3>
                 <p>RG flow reveals scale-dependent prime patterns.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-72">
             <h2>Discovery #72: Prime Homological Algebra</h2>
+            <div class="insight-box corrected-result">
+                <h3>A boundary map for prime relations</h3>
+                <p>Use primes as vertices. Draw an oriented edge from q to p when q divides p − 1. Give each edge the boundary \(e_p-e_q\), the difference of its endpoint vectors. Vertices have boundary zero, so applying the boundary twice gives zero.</p>
+                <p>For {2, 3, 7} all three possible edges occur. Taking the path 2 to 3 to 7 and subtracting the direct edge 2 to 7 cancels every endpoint. In the graph with no filled faces, that cycle generates its first homology.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The prime 7 has one digit, yet its proposed boundary includes the primes 2 and 3 because both divide 6. They also have one digit, so the boundary fails to lower degree as required.
             </p>
             
@@ -3097,12 +3672,20 @@
                 <h3>Homology Groups</h3>
                 <p>H_n(C_•) measures n-dimensional prime obstructions.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-73">
             <h2>Discovery #73: Prime Noncommutative Geometry</h2>
+            <div class="insight-box corrected-result">
+                <h3>A self-adjoint operator built from prime differences</h3>
+                <p>On a finite list of primes use the algebra of complex diagonal matrices and let the entry of D in row p and column q be i(p − q). Interchanging p and q conjugates the entry. Thus D is self-adjoint.</p>
+                <p>For a diagonal function f the commutator Df − fD has entry \(i(p-q)(f(q)-f(p))\). On the pair 3 and 5 its magnitude is twice the change in f. Both the separation and the function values matter.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The entries at (2, 3) and (3, 2) are −1 and 1. These real entries violate self-adjointness, a requirement for the Dirac operator of a spectral triple.
             </p>
             
@@ -3127,12 +3710,20 @@
                 <h3>Spectral Action</h3>
                 <p>Tr(f(D/Λ)) recovers prime counting functions through heat kernel expansion.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-74">
             <h2>Discovery #74: Prime Quantum Computing</h2>
+            <div class="insight-box corrected-result">
+                <h3>A unitary phase gate and an interference experiment</h3>
+                <p>Use two basis states labeled 2 and 3. Leave the first unchanged and multiply the second by \(e^{i\theta}\). This preserves inner products. On an equal superposition the two outcomes still have probability 1/2 in the original basis.</p>
+                <p>Measure instead along the original equal superposition and its orthogonal partner. The probability of the first result is \((1+\cos\theta)/2\). For the prime-indexed phase θ = 2π/3 the probability is 1/4.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Each entry has magnitude 1 for a real phase. Even a column with just two such entries has squared length 2. A unitary matrix must have columns of squared length 1.
             </p>
             <p><a href="discovery-74-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -3159,12 +3750,20 @@
                 <h3>Quantum Algorithm</h3>
                 <p>Amplitude amplification reveals prime patterns through interference.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-75">
             <h2>Discovery #75: Prime Differential Operators</h2>
+            <div class="insight-box corrected-result">
+                <h3>An eigenfunction for finitely many prime directions</h3>
+                <p>Take N variables labeled by the first N primes and the operator that sums p times the derivative in direction p. Set \(f(x)=\exp((\lambda/N)\sum_p x_p/p)\) with that same finite list.</p>
+                <p>Each weighted derivative gives (λ/N)f. Adding N of them gives λf. The factor 1/N keeps the eigenvalue fixed as the number of variables changes.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 With just two variables, each derivative contributes λ times the entire function. Their sum gives 2λ times the function, contradicting the claimed eigenvalue for every nonzero λ.
             </p>
             
@@ -3193,12 +3792,20 @@
                 <h3>Spectral Theory</h3>
                 <p>Spectrum of D_P reveals arithmetic properties through functional analysis.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-76">
             <h2>Discovery #76: Prime Topos Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A covering rule with a base case</h3>
+                <p>On a finite list of primes containing 2, order the labels by paths in the graph from <a href="#discovery-72">#72</a>. Give each vertex an identity path too. A sieve at p is a set of predecessors of p closed under taking earlier predecessors.</p>
+                <p>Every odd prime has 2 as a predecessor. Declare a sieve covering when it contains 2. The full sieve covers, restricting to any earlier vertex keeps 2, and checking a cover at 2 already forces it to contain 2. These are the three covering axioms in this example.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The condition fails at p = 2. There is no prime q dividing 1, even if S contains every prime. A Grothendieck topology must allow the full covering sieve.
             </p>
             
@@ -3226,12 +3833,20 @@
                 <h3>Forcing Semantics</h3>
                 <p>Cohen forcing over prime posets reveals independence results in prime theory.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-77">
             <h2>Discovery #77: Prime Cobordism Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Prime-dimensional spheres bound balls</h3>
+                <p>For every prime p the oriented sphere of dimension p is the boundary of the ball of dimension p + 1. Its class in oriented bordism is zero. For example, the 2-sphere bounds a 3-ball and the 3-sphere bounds a 4-ball.</p>
+                <p>These zero classes lie in different degrees. To give a bordism between two copies of the same sphere, take its product with an interval. The induced orientations of the two ends are opposite.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 Every boundary component of a smooth (p + 1)-dimensional manifold has dimension p. A surface and a three-dimensional manifold cannot be its two boundary components. The stated relation fails for distinct primes.
             </p>
             
@@ -3257,12 +3872,20 @@
                 <h3>Thom Spectrum</h3>
                 <p>MU^P has homotopy groups π_*(MU^P) detecting prime patterns.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-78">
             <h2>Discovery #78: Prime Supergeometry</h2>
+            <div class="insight-box corrected-result">
+                <h3>Berezin integration selects the top coefficient</h3>
+                <p>Give the gaps from 3 to 5 and 7 to 11 two odd variables θ₁ and θ₂. These variables anticommute and each squares to zero. Choose the order of integration that extracts the coefficient of θ₁θ₂.</p>
+                <p>Expand (1 + 2θ₁)(1 + 4θ₂). The <a href="https://arxiv.org/pdf/1106.1967#page=5">Berezin integral</a> is 8, the product of the gaps. Interchanging the order of integration gives −8. Constant and single-variable terms contribute zero.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 With one odd variable, the <a href="https://arxiv.org/pdf/1106.1967#page=5">Berezin integral</a> extracts the coefficient of that variable. It gives zero for a function independent of it. The proposed sum can still be positive, as it is for a bump supported near 2 with value 1 there.
             </p>
             
@@ -3286,12 +3909,20 @@
                 <h3>Supersymmetry</h3>
                 <p>SUSY transformations mix primes and gaps revealing hidden structures.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-79">
             <h2>Discovery #79: Prime Infinity Categories</h2>
+            <div class="insight-box corrected-result">
+                <h3>Chains of primes give higher simplices</h3>
+                <p>Make a category whose objects are primes, with a single arrow p to q whenever p ≤ q. Composing arrows is transitivity of the order. The <a href="https://kerodon.net/tag/002M">nerve of this category</a> gives a concrete example of an infinity category.</p>
+                <p>The chain 2 &lt; 3 &lt; 5 supplies a triangle with edges 2 to 3, 3 to 5 and their composite 2 to 5. Adding 7 gives a tetrahedron. Its faces record the agreement between the two ways of composing three arrows.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Composition of compatible arrows is part of a higher category. For three arrows one also needs a specified comparison between the two ways to compose them. No such comparison or rule connecting it to primes is given.
             </p>
             
@@ -3317,12 +3948,20 @@
                 <h3>Homotopy Coherence</h3>
                 <p>Univalence axiom identifies equivalent prime structures up to homotopy.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-80">
             <h2>Discovery #80: Prime Twistor Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Move the cohomology calculation onto a twistor line</h3>
+                <p>A projective line inside complex projective three-space is a copy of the projective line. Restrict the bundle O(−n − 2) to that line. For n ≥ 0 its <a href="https://stacks.math.columbia.edu/tag/01XS">first cohomology</a> has dimension n + 1.</p>
+                <p>In the two standard coordinate charts, the surviving Laurent monomials have exponents −1 through −n − 1. Choosing n = p − 1 gives exactly p independent classes. The choice of the line is essential to the calculation.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 On the full projective three-space specified here, <a href="https://stacks.math.columbia.edu/tag/01XS">line bundle cohomology</a> gives H¹(P³, O(k)) = 0 for every integer k. This group contains no nonzero class to transform into a wave function.
             </p>
             
@@ -3348,12 +3987,20 @@
                 <h3>Twistor Diagrams</h3>
                 <p>Prime scattering amplitudes computed via twistor geometry.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-81">
             <h2>Discovery #81: Prime Deformation Quantization</h2>
+            <div class="insight-box corrected-result">
+                <h3>A weighted product on an ordinary plane</h3>
+                <p>Use the Moyal product in coordinates x and y with constant Poisson bracket {x, y} = p. In the convention with first correction iℏ/2 times the bracket, all higher terms on the coordinate functions vanish because their second derivatives are zero.</p>
+                <p>This gives \(x\star y=xy+i\hbar p/2\) and \(y\star x=xy-i\hbar p/2\). Their difference is iℏp and disappears at ℏ = 0. The prime is a chosen scale for the deformation.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Setting ℏ to zero recovers ordinary multiplication. For a <a href="https://arxiv.org/abs/q-alg/9709040">star product</a> the higher terms must also give an associative operation. No operators are specified that establish associativity or recover a distribution of primes.
             </p>
             <p><a href="discovery-81-investigation.html" style="color: #e74c3c; font-weight: bold;">→ Deep Investigation: Cryptographic Implications</a></p>
@@ -3383,12 +4030,20 @@
                 <h3>Classical Limit</h3>
                 <p>ℏ → 0 recovers classical prime distribution from quantum.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-82">
             <h2>Discovery #82: Prime Algebraic Stacks</h2>
+            <div class="insight-box corrected-result">
+                <h3>Two families over the same configuration</h3>
+                <p>Take the configuration {3, 5, 7} with the reflection swapping the endpoints. Over its quotient stack the three points form a family with a symmetry. The two unordered neighbor pairs form another family with the same symmetry.</p>
+                <p>The reflection fixes the middle point and exchanges the two pairs. Counting the fibers gives three points versus two edges. This distinction survives even after keeping track of automorphisms.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Consecutive pairs are well defined for an ordered configuration. For {2, 3, 5} the formula produces two pairs, while the configuration contains three points. This describes the neighbors of the points and leaves the proposed curve counts undefined.
             </p>
             
@@ -3413,12 +4068,20 @@
                 <h3>Stacky Invariants</h3>
                 <p>Orbifold Gromov-Witten invariants count prime curves with symmetry.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-83">
             <h2>Discovery #83: Prime Gauge Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A curvature difference equal to a prime gap</h3>
+                <p>On the plane, take the real gauge potential \(A_p=p\,x\,dy\) for each prime p, using the Abelian convention. Its curvature is \(F_p=p\,dx\wedge dy\) by differentiation.</p>
+                <p>The difference F₅ − F₃ integrates to 2 over the unit square. Adding an exact differential to either potential leaves this answer unchanged because applying the exterior derivative twice gives zero.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 All factors of the gauge group commute, so the bracket vanishes. The expression reduces to a difference of two ordinary Abelian curvatures. No equation ties that difference to the numerical gap between p and q.
             </p>
             
@@ -3443,12 +4106,20 @@
                 <h3>Instanton Solutions</h3>
                 <p>Self-dual connections classify prime constellations topologically.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-84">
             <h2>Discovery #84: Prime Symplectic Reduction</h2>
+            <div class="insight-box corrected-result">
+                <h3>A prime level of the moment map</h3>
+                <p>Rotate both coordinates of complex two-space by the same phase. In the usual positive convention the moment map is half the squared norm. The level p is the three-sphere of radius √(2p).</p>
+                <p>Each complex line through the origin meets this sphere in one circle orbit. The <a href="https://www.homepages.ucl.ac.uk/~ucaheps/topics/symplecticmoment24.pdf#page=3">reduced space</a> is therefore the projective line for every p &gt; 0. The level changes the scale of the reduced form while the underlying space stays the same.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 For a regular level with a free, proper action, <a href="https://arxiv.org/pdf/hep-th/9406165#page=3">symplectic reduction</a> gives the stated quotient a symplectic form. The prime phase space, action and moment map are left unspecified, so no partition count follows.
             </p>
             
@@ -3473,12 +4144,20 @@
                 <h3>Duistermaat-Heckman</h3>
                 <p>Localization formula computes prime partition functions exactly.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-85">
             <h2>Discovery #85: Prime Perverse Sheaves</h2>
+            <div class="insight-box corrected-result">
+                <h3>A perverse sheaf supported at the primes</h3>
+                <p>Stratify the complex line by a finite list of individual prime points and their open complement. At each marked point put a one-dimensional skyscraper sheaf in degree zero. A <a href="https://www.math.purdue.edu/~arapura/preprints/perv3.pdf#page=3">sheaf supported at a point</a> in this degree is perverse for the middle convention.</p>
+                <p>The direct sum has a one-dimensional stalk at each chosen prime and zero elsewhere. Sections on an open disk record one independent value per included prime. For the sample 2, 3, 5, 7, the disk centered at 4 with radius 2 contains 3 and 5, giving dimension two.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The intersection complex does compute intersection cohomology. The <a href="https://arxiv.org/abs/math/0306030">decomposition theorem</a> concerns the direct image of a complex under a proper map. No such map is given for prime configurations.
             </p>
             
@@ -3503,12 +4182,20 @@
                 <h3>Decomposition Theorem</h3>
                 <p>Prime morphisms decompose into intersection complexes revealing hidden symmetries.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-86">
             <h2>Discovery #86: Prime Khovanov Homology</h2>
+            <div class="insight-box corrected-result">
+                <h3>A link with p circles has a simple graded count</h3>
+                <p>Take a crossing-free diagram of p disjoint unknotted circles. In <a href="https://arxiv.org/pdf/hep-th/0412243#page=10">unreduced Khovanov homology</a> each circle contributes a two-dimensional space with generators of degrees +1 and −1. With no crossings there is no differential between resolutions.</p>
+                <p>The graded dimension is \((q+q^{-1})^p\). For three circles the coefficients are 1, 3, 3 and 1, giving eight classes in total. Their multiplicities count the choices of signs at a given total degree.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 <a href="https://arxiv.org/abs/math/9908171">Khovanov homology</a> recovers the Jones polynomial through a graded Euler characteristic. The entry gives no filtered complex or pair of mutant knots for which the proposed second page distinguishes them.
             </p>
             
@@ -3533,12 +4220,20 @@
                 <h3>Spectral Sequence</h3>
                 <p>E_2 page detects prime knot mutations through homological algebra.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-87">
             <h2>Discovery #87: Prime Ricci Flow</h2>
+            <div class="insight-box corrected-result">
+                <h3>Round spheres with prime extinction times</h3>
+                <p>For a round two-sphere with squared radius a, the metric is a times the unit sphere metric. Its Ricci tensor equals the unit sphere metric. The <a href="https://math.berkeley.edu/~rbamler/talk-Leipzig.pdf#page=12">Ricci flow equation</a> therefore becomes da/dt = −2.</p>
+                <p>Start each sphere with squared radius 2p. At time t its squared radius is 2(p − t) until it shrinks to zero at t = p. The difference between two extinction times equals the gap between the chosen labels because of the initial sizes.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The evolution equation has the form of Ricci flow. <a href="https://arxiv.org/abs/math/0211159">Perelman's entropy</a> uses a normalized measure. Neither the modified curvature nor the prime measure is defined here, so the usual entropy result cannot be applied to this flow.
             </p>
             
@@ -3567,12 +4262,20 @@
                 <h3>Ancient Solutions</h3>
                 <p>Solitons encode eternal prime patterns through geometric analysis.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-88">
             <h2>Discovery #88: Prime Bridgeland Stability</h2>
+            <div class="insight-box corrected-result">
+                <h3>Stability orders the prime grades</h3>
+                <p>Use the graded vector spaces of <a href="#discovery-37">#37</a> as the heart of the bounded derived category. Give each simple line in grade p the complex number −p + i and extend by addition. Every nonzero object maps to the upper half-plane.</p>
+                <p>The phase, measured by the argument, increases with p. Sorting the summands from largest prime down gives a finite filtration with decreasing phases. For a sum of the lines at 3 and 7, the line at 7 comes first. This is a <a href="https://arxiv.org/pdf/1111.1010#page=13">stability function</a> on an explicit category.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 A central charge and a slicing are the data of a <a href="https://arxiv.org/abs/math/0212237">Bridgeland stability condition</a> when they satisfy its axioms. The entry gives no charges for specific objects or counts on either side of a wall to justify the jump formula.
             </p>
             
@@ -3601,12 +4304,20 @@
                 <h3>Moduli Spaces</h3>
                 <p>M_{σ}(v) of stable objects reveals prime geometric structures.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-89">
             <h2>Discovery #89: Prime Seiberg-Witten Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Flat connections give reducible solutions</h3>
+                <p>On a flat four-torus with the trivial determinant line, take the unperturbed Seiberg-Witten equations and set the spinor to zero. The Dirac equation holds automatically. A flat connection also makes the curvature equation hold.</p>
+                <p>Around a circle of period 1, the connection form \(2\pi i\,dx/p\) has holonomy of order p. Different primes give different holonomies and hence distinct gauge classes. These are <a href="https://www.math.lmu.de/~placini/SoSe20/GaugeTheory/sheet09.pdf#page=1">reducible solutions</a> in a continuous family, so counting selected primes would depend on the selection.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 Taking solutions of the <a href="https://arxiv.org/abs/hep-th/9411102">monopole equations</a> modulo gauge is standard. A weighted count also needs a rule assigning weights to gauge classes and a proof that the count survives changes of metric.
             </p>
             
@@ -3634,12 +4345,20 @@
                 <h3>SW Invariants</h3>
                 <p>Counting solutions weighted by prime factors yields topological invariants.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-90">
             <h2>Discovery #90: Prime Hochschild Homology</h2>
+            <div class="insight-box corrected-result">
+                <h3>Degree-zero homology of a finite prime algebra</h3>
+                <p>Take the algebra of complex functions on a finite set of primes with pointwise multiplication. The Hochschild boundary in degree one sends a tensor of two functions to their commutator. Every such commutator vanishes because the functions commute.</p>
+                <p>Degree-zero homology is therefore the full function space. For {2, 3, 5} the three functions that pick out one prime each form a basis. Multiplying two different basis functions gives zero.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 In degree one the Hochschild boundary of a ⊗ b is ab − ba. The last term is missing here. For a = b = 1 the proposed formula gives 1 where the boundary must be 0.
             </p>
             
@@ -3664,12 +4383,20 @@
                 <h3>Connes' B-operator</h3>
                 <p>Connects to prime zeta functions through cyclic cohomology.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-91">
             <h2>Discovery #91: Prime Geometric Quantization</h2>
+            <div class="insight-box corrected-result">
+                <h3>A prime degree gives p + 1 quantum states</h3>
+                <p>On the projective line use the holomorphic line bundle O(p) with the usual holomorphic polarization and no half-form correction. Its <a href="https://arxiv.org/pdf/1705.01374#page=22">space of sections</a> consists of homogeneous polynomials of degree p in two variables.</p>
+                <p>A basis contains one monomial \(u^{p-k}v^k\) for each k from 0 to p. For p = 3 these are u³, u²v, uv² and v³. The dimension is four, even though the degree is three.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The curvature equation is the usual <a href="https://arxiv.org/abs/0911.0964">prequantization</a> condition when the symplectic form divided by 2π has integral periods. There is no Hamiltonian or spectrum here to identify prime energy levels.
             </p>
             
@@ -3695,12 +4422,20 @@
                 <h3>Quantum Hilbert Space</h3>
                 <p>H = {polarized sections} encodes prime quantum states.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-92">
             <h2>Discovery #92: Prime Deligne-Mumford Stacks</h2>
+            <div class="insight-box corrected-result">
+                <h3>Four prime labels give three boundary points</h3>
+                <p>Mark four distinct smooth points on a rational curve with the labels 2, 3, 5 and 7. In a <a href="https://arxiv.org/pdf/1407.6558#page=10">stable marked curve</a>, a degeneration into two projective lines meeting at one node must leave each component with at least three special points, counting the node.</p>
+                <p>Each component therefore gets two marks. The label 2 can share its component with 3, 5 or 7. These are the three unordered splits and hence the three boundary points of the compactified moduli space. The node is separate from every mark.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 On a <a href="https://arxiv.org/pdf/1407.6558#page=10">stable marked curve</a>, each marked point must be smooth. A node is singular, so a locus requiring a node at a marked point is empty. It cannot be the claimed boundary divisor.
             </p>
             
@@ -3725,12 +4460,20 @@
                 <h3>Intersection Theory</h3>
                 <p>ψ-classes at prime marks yield enumerative invariants.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-93">
             <h2>Discovery #93: Prime Donaldson-Thomas Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A prime can index the length of a point configuration</h3>
+                <p>On a smooth projective Calabi-Yau threefold take a subscheme of p distinct points. It has curve class zero. Its structure sheaf has one independent value at each point and no higher cohomology, so its Euler characteristic is p.</p>
+                <p>Its ideal sheaf is a point of the <a href="https://arxiv.org/abs/math/0312059">moduli space</a> indexed by n = p and β = 0. For p = 3 this describes a length-three example. A virtual count would have to include the whole moduli space, including nonreduced subschemes.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The virtual integral is a standard <a href="https://arxiv.org/abs/math/0312059">Donaldson-Thomas count</a>. In this notation β specifies the curve class and n records an Euler characteristic. Taking n prime does not make the curve class prime.
             </p>
             
@@ -3758,12 +4501,20 @@
                 <h3>DT/GW Correspondence</h3>
                 <p>Relates to Gromov-Witten via prime wall-crossing formula.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-94">
             <h2>Discovery #94: Prime Heegaard Floer Homology</h2>
+            <div class="insight-box corrected-result">
+                <h3>A lens space with p Floer generators</h3>
+                <p>For the lens space L(p, 1), the standard genus-one Heegaard diagram has two curves intersecting in p points. Each point gives a generator in the hat version of the complex over the field of two elements.</p>
+                <p><a href="https://arxiv.org/pdf/0807.0491#page=28">Lens spaces</a> have hat Floer rank equal to the size of their first homology group, here p. Thus the p generators in this diagram all survive. For L(5, 1) the rank is five. The calculation works for composite orders too.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 <a href="https://arxiv.org/abs/math/0101206">Heegaard Floer theory</a> does count holomorphic disks. Its differential uses disks of Maslov index one and tracks the basepoint in the plus version. The displayed sum omits these conditions and gives no reason for a special role for primes.
             </p>
             
@@ -3788,12 +4539,20 @@
                 <h3>Surgery Formula</h3>
                 <p>Prime surgery coefficients yield exact triangle in homology.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-95">
             <h2>Discovery #95: Prime Quantum Topology</h2>
+            <div class="insight-box corrected-result">
+                <h3>A field theory that glues matching labels</h3>
+                <p>Use an oriented two-dimensional theory so the circle carries a vector space. Choose a finite list of primes and one basis vector per label. The product keeps equal labels and gives zero for unequal ones. The unit is the sum of all basis vectors.</p>
+                <p>Send each basis vector to 1 under the trace. The pairing obtained by taking the trace of a product is the identity matrix. This <a href="https://arxiv.org/pdf/0712.0160#page=2">Frobenius algebra</a> gives a gluing rule. With labels 2, 3 and 5, a torus has value 3, one contribution from each label.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 In an ordinary three-dimensional topological field theory the state spaces belong to closed surfaces. A circle is one-dimensional, so the stated functor cannot assign it the proposed vector space. The gluing rule alone does not change that.
             </p>
             
@@ -3822,12 +4581,20 @@
                 <h3>Reshetikhin-Turaev Invariants</h3>
                 <p>Quantum invariants at prime roots of unity detect subtle topology.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-96">
             <h2>Discovery #96: Prime Anabelian Geometry</h2>
+            <div class="insight-box corrected-result">
+                <h3>A rational prime gives a section when it is a point</h3>
+                <p>Consider the projective line over the rationals with 0, 1 and infinity removed. Every positive prime p specifies a rational point on this curve. Following that point by the structure map back to the base gives the identity on the base.</p>
+                <p>Applying the étale fundamental group gives a <a href="https://arxiv.org/pdf/0808.2556#page=1">section of the projection</a> from the arithmetic fundamental group to the absolute Galois group, up to the usual choice of base paths. The reverse question, which sections arise from points, is separate.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 The <a href="https://arxiv.org/abs/math/0305226">section conjecture</a> concerns the projection from the arithmetic fundamental group to the absolute Galois group. The displayed arrow instead includes the geometric fundamental group into the arithmetic one. It has a different domain and target.
             </p>
             
@@ -3852,12 +4619,20 @@
                 <h3>Prime Reconstruction</h3>
                 <p>Prime distribution encoded entirely in étale fundamental group structure.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-97">
             <h2>Discovery #97: Prime Nonabelian Hodge Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A Higgs field with prime eigenvalues</h3>
+                <p>On a complex elliptic curve choose a nowhere-zero holomorphic one-form ω. On a trivial rank-two bundle take the diagonal Higgs field with entries 2ω and 3ω. Its characteristic polynomial is \((t-2\omega)(t-3\omega)\).</p>
+                <p>The <a href="https://arxiv.org/pdf/1012.5541#page=4">Hitchin map</a> records the coefficients −5ω and 6ω². The spectral curve is the disjoint union of the graphs of 2ω and 3ω, since they never coincide. Here the labels are explicit eigenvalues of the chosen field.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The nonabelian Hodge correspondence relates suitable flat connections and Higgs bundles. With no determinant constraint, a smooth <a href="https://arxiv.org/pdf/1601.02589#page=11">Hitchin fiber</a> for the general linear group is a space of line bundles on the spectral curve. Choosing a prime rank alone does not make it a Prym variety.
             </p>
             
@@ -3887,12 +4662,20 @@
                 <h3>Hyperkähler Structure</h3>
                 <p>Twistor space reveals hidden prime geometric symmetries.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-98">
             <h2>Discovery #98: Prime Perfectoid Spaces</h2>
+            <div class="insight-box corrected-result">
+                <h3>One prime at a time in a perfectoid field</h3>
+                <p>Fix p and take the completed algebraic closure of the p-adic numbers, denoted \(\mathbb C_p\). In the usual normalization the absolute value of p is 1/p, while every other rational prime has absolute value 1.</p>
+                <p>This <a href="https://arxiv.org/pdf/1602.04253#page=11">perfectoid field</a> contains roots of p of order pⁿ for all n. Their absolute values approach 1 from below, so the valuation is nondiscrete. Its tilt has characteristic p and the same value group.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-false">FALSE</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-false">FALSE</span></strong>
+                <strong>Astra note</strong>
                 A non-Archimedean absolute value satisfies 1 = |3 − 2| ≤ max(|3|, |2|). Both values cannot be less than 1. The proposed field fails this test before <a href="https://arxiv.org/abs/1111.4914">tilting</a> enters the picture.
             </p>
             
@@ -3920,12 +4703,20 @@
                 <h3>p-adic Hodge Theory</h3>
                 <p>Period rings encode prime arithmetic through tilting equivalence.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-99">
             <h2>Discovery #99: Prime Chromatic Homotopy Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>Height one from the multiplicative formal group</h3>
+                <p>Work in characteristic p with the formal group law F(x, y) = x + y + xy. Since 1 + F(x, y) equals (1 + x)(1 + y), adding x to itself p times by this law gives \((1+x)^p-1=x^p\).</p>
+                <p>This <a href="https://www.sas.rochester.edu/mth/sites/doug-ravenel/mybooks/nilpb2020.pdf#page=43">p-series</a> starts in degree p. This is height one. For the additive law x + y the same sum is identically zero in characteristic p, giving infinite height.</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 <a href="https://arxiv.org/pdf/math/0507183#page=3">Morava K-theory</a> detects periodic phenomena at a fixed prime and height. The height indexes a formal group property. No comparison across different primes is given that would imply a pattern in their distribution.
             </p>
             
@@ -3951,12 +4742,20 @@
                 <h3>Chromatic Convergence</h3>
                 <p>Prime patterns emerge through chromatic filtration of stable homotopy.</p>
             </div>
+            </details>
         </section>
 
         <section id="discovery-100">
             <h2>Discovery #100: Prime Universal Teichmüller Theory</h2>
+            <div class="insight-box corrected-result">
+                <h3>A Schwarzian that remembers a prime outside the disk</h3>
+                <p>For a prime p choose \(f_p(z)=(z-p)^2\) on the unit disk. It is one-to-one there. Two different inputs with the same square after translation would have to sum to 2p, impossible inside the disk.</p>
+                <p>The ratio of the second derivative to the first is 1/(z − p). Substituting into the <a href="https://arxiv.org/abs/math/0607067">Schwarzian derivative</a> gives \(-3/(2(z-p)^2)\). Its extension has a double pole at the chosen prime, and its magnitude at zero is 3/(2p²).</p>
+            </div>
+            <details class="original-claim">
+                <summary>Original claim and notes <span class="verdict-partially">PARTIALLY</span></summary>
             <p class="editor-note astra-note">
-                <strong>Astra note <span class="verdict-partially">PARTIALLY</span></strong>
+                <strong>Astra note</strong>
                 The displayed <a href="https://arxiv.org/abs/math/0607067">Schwarzian derivative</a> is correct for locally one-to-one holomorphic maps. A general quasiconformal map need not be holomorphic, and no rule here connects its Beltrami coefficient to prime counts.
             </p>
             
@@ -3982,6 +4781,7 @@
                 <h3>Bers Embedding</h3>
                 <p>T(1) ↪ B(L^∞) realizes prime patterns as bounded holomorphic quadratic differentials, revealing deep connections between primes and universal conformal geometry.</p>
             </div>
+            </details>
         </section>
 
         <section id="future-work">
