@@ -354,6 +354,36 @@ button:focus-visible {
     color: var(--warning-ink);
 }
 
+.astra-note {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--ink-soft);
+}
+
+.astra-note strong {
+    color: var(--ink);
+    white-space: nowrap;
+}
+
+.astra-note span {
+    display: inline-block;
+    margin: 0 0.3rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.035em;
+}
+
+.astra-note .verdict-false {
+    background: var(--warning-bg);
+    color: var(--warning-ink);
+}
+
+.astra-note .verdict-partially {
+    background: var(--discovery-bg);
+    color: #794b07;
+}
+
 .pattern-card > :last-child,
 .property-card > :last-child,
 .theorem-box > :last-child,
